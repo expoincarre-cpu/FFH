@@ -6,6 +6,7 @@ import { alternates, href, resolveRoute, routeSegments, type ResolvedRoute } fro
 import { getArticle, getBusiness, getVertical } from '@/lib/cms'
 import { allRoutes } from '@/lib/static-routes'
 import { HomePage } from '@/components/pages/HomePage'
+import { ExperiencePage } from '@/components/pages/ExperiencePage'
 import { GroupPage } from '@/components/pages/GroupPage'
 import { GovernancePage } from '@/components/pages/GovernancePage'
 import { MissionPage } from '@/components/pages/MissionPage'
@@ -66,6 +67,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     case 'home':
       title = undefined
       break
+    case 'experience':
+      title = locale === 'fr' ? 'Expérience 3D' : '3D experience'
+      break
     case 'business': {
       const v = await getVertical(locale, route.params.slug ?? '')
       const b = await getBusiness(route.params.slug ?? '')
@@ -91,6 +95,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     description: description ?? dict.meta.description,
     alternates: { canonical: langs[locale], languages: { ...langs, 'x-default': langs.fr } },
     openGraph: { title: title ?? dict.meta.title, description: description ?? dict.meta.description },
+    // The 3D experience is a work-in-progress page: reachable by URL, not indexed.
+    ...(route.key === 'experience' ? { robots: { index: false, follow: false } } : {}),
   }
 }
 
@@ -103,6 +109,8 @@ export default async function Page(props: Props) {
   switch (route.key) {
     case 'home':
       return <HomePage locale={locale} />
+    case 'experience':
+      return <ExperiencePage locale={locale} />
     case 'group':
       return <GroupPage locale={locale} />
     case 'governance':

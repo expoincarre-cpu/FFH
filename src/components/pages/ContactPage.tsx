@@ -26,9 +26,11 @@ export async function ContactPage({ locale }: { locale: Locale }) {
               <p className="label">{dict.contact.hq}</p>
               <address>
                 <p>{hq.address[locale]}</p>
-                <a href={`tel:${hq.phone.replace(/\s/g, '')}`} className="contact__big">
-                  {hq.phone}
-                </a>
+                {hq.phone && (
+                  <a href={`tel:${hq.phone.replace(/\s/g, '')}`} className="contact__big">
+                    {hq.phone}
+                  </a>
+                )}
                 <a href={`mailto:${hq.email}`} className="contact__big">
                   {hq.email}
                 </a>
@@ -58,7 +60,12 @@ export async function ContactPage({ locale }: { locale: Locale }) {
       <section className="section section--form">
         <div className="container form-wrap">
           <h2 className="display display--l">{locale === 'fr' ? 'Écrivez-nous.' : 'Write to us.'}</h2>
-          <ContactForm labels={dict.contact.form} />
+          <ContactForm
+            labels={dict.contact.form}
+            companies={businesses.map((b) => ({ slug: b.slug, name: b.name }))}
+            routeLabel={dict.contact.route}
+            groupLabel={dict.contact.routeGroup}
+          />
         </div>
       </section>
 

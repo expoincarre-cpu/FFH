@@ -53,8 +53,12 @@ export async function Footer({ locale, dict, businesses }: Props) {
             <address>
               {group.headquarters.address[locale]}
               <br />
-              <a href={`tel:${group.headquarters.phone.replace(/\s/g, '')}`}>{group.headquarters.phone}</a>
-              <br />
+              {group.headquarters.phone && (
+                <>
+                  <a href={`tel:${group.headquarters.phone.replace(/\s/g, '')}`}>{group.headquarters.phone}</a>
+                  <br />
+                </>
+              )}
               <a href={`mailto:${group.headquarters.email}`}>{group.headquarters.email}</a>
             </address>
           </div>

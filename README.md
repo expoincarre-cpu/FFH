@@ -43,7 +43,8 @@ src/
 
 | Page | FR | EN |
 | --- | --- | --- |
-| Home | `/fr` | `/en` |
+| Home (simple, image per section) | `/fr` | `/en` |
+| 3D experience (animated homepage, noindex) | `/fr/experience` | `/en/experience` |
 | The Group (Chairman & CEO's word) | `/fr/le-groupe` | `/en/the-group` |
 | Governance | `/fr/le-groupe/gouvernance` | `/en/the-group/governance` |
 | Mission & Vision | `/fr/le-groupe/mission-vision` | `/en/the-group/mission-vision` |
@@ -112,6 +113,11 @@ a shadow-casting sun that tracks the camera and distance fog. Surfaces use proce
 (`textures.ts`: corrugated cladding, concrete, façades with windows, soil, asphalt, fields), and
 `props.tsx` holds trucks, palms and trees. The SOFALIM zone is modelled on the aerial photograph of
 the site (green mill tower, silo battery and gallery, orange block, offices, palms).
+
+## Content source
+
+Copy and figures come from the client spreadsheet *Contenu site web FFH* (home page and the four
+activity sheets): `content/group.ts`, `content/businesses.ts`, `content/news.ts`.
 
 ## Placeholder content — to replace before launch
 

@@ -7,6 +7,8 @@ import { type Locale, locales } from './config'
  */
 export type RouteKey =
   | 'home'
+  /** The animated 3D homepage, kept for further work (not in navigation, noindex). */
+  | 'experience'
   | 'group'
   | 'governance'
   | 'mission'
@@ -24,6 +26,7 @@ type Segments = Record<Locale, string[]>
 
 /** Static pages and their path segments (without the locale). */
 const paths: Record<Exclude<RouteKey, 'home' | 'business' | 'article'>, Segments> = {
+  experience: { fr: ['experience'], en: ['experience'] },
   group: { fr: ['le-groupe'], en: ['the-group'] },
   governance: { fr: ['le-groupe', 'gouvernance'], en: ['the-group', 'governance'] },
   mission: { fr: ['le-groupe', 'mission-vision'], en: ['the-group', 'mission-vision'] },

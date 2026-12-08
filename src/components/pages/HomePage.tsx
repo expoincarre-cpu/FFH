@@ -2,138 +2,161 @@ import Link from 'next/link'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { href } from '@/i18n/routes'
-import { getArticles, getChainBusinesses, getGroup, getStages } from '@/lib/cms'
-import { CompanyLogo } from '@/components/ui/CompanyLogo'
-import { pad } from '@/lib/format'
-import { Journey } from '@/components/home/Journey'
+import { getArticles, getChainBusinesses, getGroup, getVerticals } from '@/lib/cms'
 import { Counter } from '@/components/ui/Counter'
 import { Lines } from '@/components/ui/Lines'
-import { SectionHead } from '@/components/ui/SectionHead'
-import { Marquee } from '@/components/motion/Marquee'
 import { ArticleCard } from '@/components/ui/ArticleCard'
+import { CompanyLogo } from '@/components/ui/CompanyLogo'
 
+/** Full-bleed photographic background for a homepage section. */
+function Backdrop({ src, position = 'center' }: { src: string; position?: string }) {
+  return (
+    <div className="hs__bg" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" style={{ objectPosition: position }} data-parallax="0.08" />
+    </div>
+  )
+}
+
+/**
+ * Simple homepage: one section per topic, each over a full-bleed image.
+ * Content source: client spreadsheet "Contenu site web FFH" — HOME PAGE sheet.
+ * The animated 3D homepage lives at `/experience`.
+ */
 export async function HomePage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale)
-  const [group, stages, businesses, articles] = await Promise.all([getGroup(), getStages(), getChainBusinesses(), getArticles()])
+  const h = dict.home
+  const [group, verticals, businesses, articles] = await Promise.all([getGroup(), getVerticals(), getChainBusinesses(), getArticles()])
 
   return (
-    <>
-      <Journey
-        stages={stages.map((s) => ({ id: s.id, index: s.index, name: s.name[locale], color: s.color }))}
-        labels={{ scroll: dict.common.scroll, stage: dict.common.stage }}
-      >
-        {/* 00 — HERO */}
-        <div className="jpanel jpanel--hero" data-station>
-          <div className="jpanel__inner container">
-            <p className="label jpanel__eyebrow" data-reveal="up">
-              <span className="dot" /> {dict.home.heroEyebrow}
-            </p>
-            <Lines as="h1" lines={dict.home.heroTitle} className="display display--hero" />
-            <div className="jpanel__hero-foot">
-              <p className="lead" data-reveal="up" data-delay="0.3">
-                {dict.home.heroLead}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* 01 — THE INTEGRATED MODEL */}
-        <div className="jpanel jpanel--intro" data-station>
-          <div className="jpanel__inner container" data-panel-inner>
-            <p className="label">{dict.home.modelEyebrow}</p>
-            <h2 className="display display--xl">
-              {dict.home.modelTitle.map((l, i) => (
-                <span key={l} className={i ? 'muted' : undefined}>
-                  {l}
-                </span>
-              ))}
-            </h2>
-            <p className="lead">{dict.home.modelLead}</p>
-          </div>
-        </div>
-
-        {/* 02–06 — THE FIVE STAGES */}
-        {stages.map((stage) => {
-          const companies = businesses.filter((b) => b.stage === stage.id || (stage.id === 'food' && b.stage === 'transformation'))
-          const sites = companies.filter((b) => b.stage === stage.id || stage.id !== 'food').flatMap((b) => b.sites)
-          return (
-            <article
-              key={stage.id}
-              className="jpanel jpanel--stage"
-              data-station
-              style={{ '--c': stage.color } as React.CSSProperties}
-              aria-labelledby={`stage-${stage.id}`}
-            >
-              <div className="jpanel__inner container" data-panel-inner>
-                <div className="jpanel__card">
-                  <p className="label">
-                    {stage.verb[locale]}
-                  </p>
-                  <h2 className="display display--l" id={`stage-${stage.id}`}>
-                    {stage.name[locale]}
-                  </h2>
-                  <p className="jpanel__desc">{stage.description[locale]}</p>
-
-                  <ul className="jpanel__companies">
-                    {companies.map((b) => (
-                      <li key={b.slug}>
-                        <Link href={href(locale, 'business', { slug: b.slug })}>
-                          <CompanyLogo business={b} locale={locale} size="s" />
-                          <span>
-                            <strong>{b.name}</strong>
-                            <span>{b.category[locale]}</span>
-                          </span>
-                          <i aria-hidden="true">→</i>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="jpanel__data">
-                    <div className="jpanel__metric">
-                      <Counter figure={stage.metric} locale={locale} className="jpanel__metric-value" />
-                      <span className="jpanel__metric-unit">
-                        {stage.metric.unit[locale]}
-                        <br />
-                        {stage.metric.label[locale]}
-                      </span>
-                    </div>
-                    {sites.length > 0 && stage.id !== 'food' && (
-                      <p className="jpanel__loc">
-                        <span className="label">{dict.common.location}</span>
-                        {Array.from(new Set(sites.map((s) => s.city))).join(' · ')}
-                      </p>
-                    )}
-                  </div>
-
-                </div>
-              </div>
-            </article>
-          )
-        })}
-
-        {/* 07 — THE WHOLE SYSTEM */}
-        <div className="jpanel jpanel--end" data-station>
-          <div className="jpanel__inner container" data-panel-inner>
-            <h2 className="display display--xl">
-              {dict.home.chainEnd.map((l, i) => (
-                <span key={l} className={i === 1 ? 'muted' : undefined}>
-                  {l}
-                </span>
-              ))}
-            </h2>
-            <Link href={href(locale, 'ecosystem')} className="btn btn--solid">
+    <div className="home-simple">
+      {/* HERO */}
+      <section className="hs hs--hero" aria-labelledby="hero-title">
+        <Backdrop src="/media/sofalim-aerial.webp" position="center 40%" />
+        <div className="container hs__inner">
+          <p className="label">{h.heroEyebrow}</p>
+          <Lines as="h1" id="hero-title" lines={h.heroTitle} className="display display--hero" />
+          <p className="lead">{group.ambition[locale]}</p>
+          <div className="hs__actions">
+            <Link href={href(locale, 'group')} className="btn btn--light">
+              {h.heroCta} <span aria-hidden="true">→</span>
+            </Link>
+            <Link href={href(locale, 'ecosystem')} className="btn btn--outline-light">
               {dict.nav.ecosystem} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
-      </Journey>
+      </section>
 
-      {/* KEY FIGURES */}
-      <section className="section section--figures" aria-labelledby="figures-title">
-        <div className="container">
-          <SectionHead eyebrow={dict.home.figuresEyebrow} id="figures-title" title={dict.home.figuresTitle} />
-          <ul className="figures-grid">
+      {/* LE GROUPE */}
+      <section className="hs" aria-labelledby="group-title">
+        <Backdrop src="/media/home/aerial.webp" />
+        <div className="container hs__inner hs__inner--split">
+          <div>
+            <p className="label">{dict.nav.group}</p>
+            <h2 className="display display--l" id="group-title">
+              {h.groupTitle}
+            </h2>
+          </div>
+          <div className="hs__text">
+            {group.about[locale].map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p className="hs__ambition">{group.ambition[locale]}</p>
+            <Link href={href(locale, 'group')} className="link-arrow">
+              {dict.common.discover} →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* NOTRE MODÈLE INTÉGRÉ */}
+      <section className="hs" aria-labelledby="model-title">
+        <Backdrop src="/media/activities/farming.webp" />
+        <div className="container hs__inner">
+          <p className="label">{h.modelEyebrow}</p>
+          <h2 className="display display--l" id="model-title">
+            {h.modelTitle2}
+          </h2>
+          <p className="lead">{group.model.lead[locale]}</p>
+          <ol className="hs-chain">
+            {group.model.steps.map((step) => (
+              <li key={step.title.fr}>
+                <strong>{step.title[locale]}</strong>
+                <span>{step.text[locale]}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="hs-benefits">
+            <p className="label">{h.benefitsTitle}</p>
+            <ul>
+              {group.model.benefits[locale].map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* NOS ACTIVITÉS */}
+      <section className="hs" aria-labelledby="activities-title">
+        <Backdrop src="/media/home/dusk.webp" />
+        <div className="container hs__inner">
+          <p className="label">{dict.nav.ecosystem}</p>
+          <h2 className="display display--l" id="activities-title">
+            {h.activitiesTitle}
+          </h2>
+          <p className="lead">{h.activitiesLead}</p>
+          <ul className="hs-activities">
+            {verticals.map((v) => (
+              <li key={v.id}>
+                <Link href={href(locale, 'business', { slug: v.slug[locale] })} className="hs-activity">
+                  <span className="hs-activity__media" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {v.image && <img src={v.image.src} alt="" loading="lazy" />}
+                  </span>
+                  <span className="hs-activity__title">{v.name[locale]}</span>
+                  <span className="hs-activity__desc">{v.description[locale]}</span>
+                  <span className="hs-activity__logos">
+                    {businesses
+                      .filter((b) => b.vertical === v.id)
+                      .map((b) => (
+                        <CompanyLogo key={b.slug} business={b} locale={locale} size="s" />
+                      ))}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* NOS ENGAGEMENTS */}
+      <section className="hs" aria-labelledby="commitments-title">
+        <Backdrop src="/media/activities/hatchery.webp" />
+        <div className="container hs__inner">
+          <h2 className="display display--l" id="commitments-title">
+            {h.commitmentsTitle}
+          </h2>
+          <ul className="hs-commitments">
+            {group.commitments.map((c) => (
+              <li key={c.id}>
+                <h3>{c.title[locale]}</h3>
+                <p>{c.body[locale]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* NOS CHIFFRES CLÉS */}
+      <section className="hs" aria-labelledby="figures-title">
+        <Backdrop src="/media/activities/processing.webp" />
+        <div className="container hs__inner">
+          <h2 className="display display--l" id="figures-title">
+            {h.figuresTitle2}
+          </h2>
+          <ul className="figures-grid hs-figures">
             {group.figures.map((f) => (
               <li className="figure" key={f.id}>
                 <Counter figure={f} locale={locale} className="figure__value" />
@@ -145,11 +168,16 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* NEWS */}
-      <section className="section section--news" aria-labelledby="news-teaser">
+      {/* ACTUALITÉS */}
+      <section className="section section--news" aria-labelledby="news-title">
         <div className="container">
           <div className="section-row">
-            <SectionHead eyebrow={dict.home.newsEyebrow} id="news-teaser" title={dict.home.newsTitle} />
+            <div>
+              <p className="label">{h.newsEyebrow}</p>
+              <h2 className="display display--l" id="news-title">
+                {h.newsTitle}
+              </h2>
+            </div>
             <Link href={href(locale, 'news')} className="link-arrow">
               {dict.common.allNews} →
             </Link>
@@ -162,6 +190,25 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-    </>
+      {/* CONTACT */}
+      <section className="hs hs--contact" aria-labelledby="contact-title">
+        <Backdrop src="/media/sofalim-aerial.webp" position="center 60%" />
+        <div className="container hs__inner hs__inner--split">
+          <div>
+            <p className="label">{h.contactTitle}</p>
+            <h2 className="display display--l" id="contact-title">
+              {group.legalName}
+            </h2>
+          </div>
+          <div className="hs__text">
+            <p>{group.headquarters.address[locale]}</p>
+            <p>{h.contactLead}</p>
+            <Link href={href(locale, 'contact')} className="btn btn--light">
+              {dict.nav.cta} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }

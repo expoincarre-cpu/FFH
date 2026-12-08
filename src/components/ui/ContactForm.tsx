@@ -1,13 +1,34 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Dictionary } from '@/i18n/dictionaries'
 
 type Labels = Dictionary['contact']['form']
 type Subject = keyof Labels['subjects']
 
-export function ContactForm({ labels }: { labels: Labels }) {
+export function ContactForm({
+  labels,
+  companies = [],
+  routeLabel,
+  groupLabel,
+}: {
+  labels: Labels
+  companies?: { slug: string; name: string }[]
+  routeLabel?: string
+  groupLabel?: string
+}) {
   const [subject, setSubject] = useState<Subject>('partnership')
+  const [preset, setPreset] = useState('')
+
+  // A call to action elsewhere on the site can pre-fill the request: ?subject=…&company=…
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const topic = q.get('subject')
+    if (topic) {
+      setSubject('commercial')
+      setPreset(topic)
+    }
+  }, [])
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [errors, setErrors] = useState<string[]>([])
 
@@ -18,6 +39,7 @@ export function ContactForm({ labels }: { labels: Labels }) {
       subject,
       name: form.get('name'),
       company: form.get('company'),
+      route: form.get('route'),
       email: form.get('email'),
       phone: form.get('phone'),
       message: form.get('message'),
@@ -72,9 +94,29 @@ export function ContactForm({ labels }: { labels: Labels }) {
         <Field name="email" type="email" label={labels.email} required invalid={err('email')} error={labels.required} autoComplete="email" />
         <Field name="phone" type="tel" label={labels.phone} autoComplete="tel" />
       </div>
+      {companies.length > 0 && (
+        <label className="field select">
+          <span className="label">{routeLabel}</span>
+          <select name="route" defaultValue="ffh">
+            <option value="ffh">{groupLabel}</option>
+            {companies.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className="field field--area" data-invalid={err('message') || undefined}>
         <span className="label">{labels.message} *</span>
-        <textarea name="message" rows={5} required aria-invalid={err('message') || undefined} />
+        <textarea
+          key={preset}
+          name="message"
+          rows={5}
+          required
+          defaultValue={preset ? `${preset} — ` : undefined}
+          aria-invalid={err('message') || undefined}
+        />
         {err('message') && <span className="field__error">{labels.required}</span>}
       </label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="form__hp" aria-hidden="true" />

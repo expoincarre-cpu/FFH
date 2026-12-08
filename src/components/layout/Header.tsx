@@ -13,8 +13,8 @@ import { getLenis } from '@/components/motion/SmoothScroll'
 
 type Props = { locale: Locale; dict: Dictionary; slugPairs: Record<Locale, string>[] }
 
-const primary: Exclude<RouteKey, 'business' | 'article' | 'legal'>[] = ['group', 'ecosystem', 'careers', 'news']
-const overlay: Exclude<RouteKey, 'business' | 'article' | 'legal'>[] = ['home', 'group', 'ecosystem', 'careers', 'news', 'contact']
+const primary: Exclude<RouteKey, 'business' | 'article' | 'legal' | 'experience'>[] = ['group', 'ecosystem', 'careers', 'news']
+const overlay: Exclude<RouteKey, 'business' | 'article' | 'legal' | 'experience'>[] = ['home', 'group', 'ecosystem', 'careers', 'news', 'contact']
 
 export function Header({ locale, dict, slugPairs }: Props) {
   const pathname = usePathname() ?? `/${locale}`

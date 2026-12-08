@@ -15,6 +15,7 @@ export async function ActivityPage({ locale, vertical }: { locale: Locale; verti
   const color = companies[0] ? businessColor(companies[0]) : '#3d6d55'
   const domain = domains.find((d) => d.verticals.includes(vertical.id))
   const siblings = (domain?.verticals ?? []).map((id) => verticals.find((v) => v.id === id)).filter((v): v is Vertical => Boolean(v))
+  const d = vertical.details
   const next = siblings[(siblings.findIndex((v) => v.id === vertical.id) + 1) % siblings.length]
 
   return (
@@ -60,6 +61,39 @@ export async function ActivityPage({ locale, vertical }: { locale: Locale; verti
         </div>
       </section>
 
+      {d && (
+        <>
+          <section className="section section--tight" aria-label={dict.ecosystem.keyFacts}>
+            <div className="container">
+              <dl className="facts">
+                {d.facts.map((f) => (
+                  <div key={f.label.fr}>
+                    <dt className="label">{f.label[locale]}</dt>
+                    <dd>{f.value[locale]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+          <section className="section">
+            <div className="container activity-details">
+              <DetailList title={dict.business.expertise} items={d.expertise[locale]} />
+              <DetailList title={dict.business.products} items={d.products[locale]} />
+              <DetailList title={dict.business.capacity} items={d.capacity[locale]} />
+              <DetailList title={dict.business.locations} items={d.sites[locale]} />
+              <DetailList title={dict.business.commitments} items={d.commitments[locale]} />
+              {d.certifications[locale] && (
+                <div className="detail-list">
+                  <h2 className="label">{dict.business.quality}</h2>
+                  <p>{d.certifications[locale]}</p>
+                </div>
+              )}
+            </div>
+          </section>
+        </>
+      )}
+
       <section className="section section--companies" aria-labelledby="activity-companies">
         <div className="container">
           <h2 className="label" id="activity-companies">
@@ -81,6 +115,27 @@ export async function ActivityPage({ locale, vertical }: { locale: Locale; verti
         </div>
       </section>
 
+      {d && (
+        <section className="section activity-cta">
+          <div className="container activity-cta__inner">
+            <h2 className="display display--l">{dict.ecosystem.ctaTitle}</h2>
+            <div className="activity-cta__actions">
+              {d.ctas[locale].map((label, i) => (
+                <Link key={label} href={`${href(locale, 'contact')}?subject=${encodeURIComponent(label)}`} className={`btn ${i === 0 ? 'btn--solid' : 'btn--ghost'}`}>
+                  {label} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+            {(d.phone || d.email) && (
+              <p className="activity-cta__contact">
+                {d.phone && <a href={`tel:${d.phone.replace(/\s/g, '')}`}>{d.phone}</a>}
+                {d.email && <a href={`mailto:${d.email}`}>{d.email}</a>}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
       {next && next.id !== vertical.id && (
         <Link href={href(locale, 'business', { slug: next.slug[locale] })} className="next-business">
           <span className="label">{dict.ecosystem.next}</span>
@@ -89,5 +144,19 @@ export async function ActivityPage({ locale, vertical }: { locale: Locale; verti
         </Link>
       )}
     </article>
+  )
+}
+
+function DetailList({ title, items }: { title: string; items: string[] }) {
+  if (!items.length) return null
+  return (
+    <div className="detail-list">
+      <h2 className="label">{title}</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
   )
 }

@@ -16,7 +16,7 @@ export async function LegalPage({ locale }: { locale: Locale }) {
           <p>
             {group.legalName} — {group.headquarters.address[locale]}
             <br />
-            {group.headquarters.phone} — {group.headquarters.email}
+            {[group.headquarters.phone, group.headquarters.email].filter(Boolean).join(' — ')}
           </p>
           <h2>{fr ? 'Données personnelles' : 'Personal data'}</h2>
           <p>

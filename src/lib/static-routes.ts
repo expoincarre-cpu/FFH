@@ -7,7 +7,7 @@ export type StaticRoute = { locale: Locale; key: RouteKey; params: RouteParams }
 /** Every page of the site, per locale — feeds static generation and the sitemap. */
 export async function allRoutes(): Promise<StaticRoute[]> {
   const [businesses, articles, verticals] = await Promise.all([getBusinesses(), getArticles(), getVerticals()])
-  const simple: RouteKey[] = ['home', 'group', 'governance', 'mission', 'history', 'ecosystem', 'careers', 'contact', 'news', 'legal']
+  const simple: RouteKey[] = ['home', 'experience', 'group', 'governance', 'mission', 'history', 'ecosystem', 'careers', 'contact', 'news', 'legal']
   return locales.flatMap((locale) => [
     ...simple.map((key) => ({ locale, key, params: {} })),
     ...businesses.map((b) => ({ locale, key: 'business' as const, params: { slug: b.slug } })),

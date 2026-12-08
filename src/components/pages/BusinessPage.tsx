@@ -128,6 +128,7 @@ export async function BusinessPage({ locale, slug }: { locale: Locale; slug: str
       </section>
 
       {/* INDUSTRIAL CAPACITY + FIGURES */}
+      {(business.figures.length > 0 || business.capacity.length > 0) && (
       <section className="section bsec bsec--dark">
         {business.figures.length > 0 && (
         <div className="container bsec__grid">
@@ -145,6 +146,7 @@ export async function BusinessPage({ locale, slug }: { locale: Locale; slug: str
           </div>
         </div>
         )}
+        {business.capacity.length > 0 && (
         <div className="container bsec__grid">
           <h2 className="bsec__title label">{t.capacity}</h2>
           <dl className="bsec__body capacity">
@@ -159,7 +161,9 @@ export async function BusinessPage({ locale, slug }: { locale: Locale; slug: str
             ))}
           </dl>
         </div>
+        )}
       </section>
+      )}
 
       {/* PRODUCTS / SERVICES */}
       <section className="section bsec">
@@ -213,6 +217,7 @@ export async function BusinessPage({ locale, slug }: { locale: Locale; slug: str
       )}
 
       {/* QUALITY & CERTIFICATIONS */}
+      {business.certifications.length > 0 && (
       <section className="section bsec">
         <div className="container bsec__grid">
           <h2 className="bsec__title label">{t.quality}</h2>
@@ -228,6 +233,7 @@ export async function BusinessPage({ locale, slug }: { locale: Locale; slug: str
           </ul>
         </div>
       </section>
+      )}
 
       {/* COMMITMENTS */}
       <section className="section bsec">
@@ -255,6 +261,11 @@ export async function BusinessPage({ locale, slug }: { locale: Locale; slug: str
             <a href={`mailto:${business.contact.email}`} className="mono">
               {business.contact.email}
             </a>
+            {business.contact.phone && (
+              <a href={`tel:${business.contact.phone.replace(/\s/g, '')}`} className="mono">
+                {business.contact.phone}
+              </a>
+            )}
           </div>
         </div>
       </section>

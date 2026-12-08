@@ -86,10 +86,18 @@ export type Leader = {
   placeholder?: boolean
 }
 
+export type Commitment = { id: string; title: Localized; body: Localized }
+
 export type Group = {
   name: string
   legalName: string
   signature: Localized
+  /** "Le Groupe" presentation paragraphs. */
+  about: Localized<string[]>
+  ambition: Localized
+  /** The integrated model: lead, links of the chain and its benefits. */
+  model: { lead: Localized; steps: { title: Localized; text: Localized }[]; benefits: Localized<string[]> }
+  commitments: Commitment[]
   chairman: Leader
   vision: Localized
   mission: Localized
@@ -130,6 +138,23 @@ export type Vertical = {
   image?: Media
   stages: StageId[]
   order: number
+  /** Activity landing page details, as supplied by the group. */
+  details?: ActivityDetails
+}
+
+export type ActivityDetails = {
+  /** Headline facts: experience, revenue, volumes, workforce, coverage… */
+  facts: { label: Localized; value: Localized }[]
+  expertise: Localized<string[]>
+  products: Localized<string[]>
+  capacity: Localized<string[]>
+  sites: Localized<string[]>
+  certifications: Localized
+  commitments: Localized<string[]>
+  phone?: string
+  email?: string
+  /** Commercial calls to action. */
+  ctas: Localized<string[]>
 }
 
 export type Capacity = { label: Localized; value: Localized; detail?: Localized }

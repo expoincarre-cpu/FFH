@@ -1,147 +1,106 @@
 import type { Article } from './types'
 
 /**
- * NEWS seed content — illustrative articles used to design the newsroom.
- * All flagged `placeholder: true`; replace with real announcements in the CMS.
+ * NEWS — launch topics proposed in the client spreadsheet. Texts are short
+ * drafts (`placeholder: true`) to be completed with the communication team.
  */
 export const articles: Article[] = [
   {
-    slug: { fr: 'un-ecosysteme-integre', en: 'one-integrated-ecosystem' },
+    slug: { fr: 'nouvelle-identite-ffh', en: 'new-ffh-identity' },
     title: {
-      fr: 'FFH présente son modèle agro-industriel intégré',
-      en: 'FFH presents its integrated agro-industrial model',
+      fr: 'FFH dévoile sa nouvelle identité visuelle et lance son site',
+      en: 'FFH unveils its new visual identity and launches its website',
     },
     excerpt: {
-      fr: 'Sept entreprises, cinq métiers, une seule chaîne de valeur. Le groupe dévoile une nouvelle identité et un nouveau site.',
-      en: 'Seven companies, five stages, one value chain. The group unveils a new identity and a new website.',
+      fr: 'Une nouvelle identité et un nouveau site pour présenter le Groupe et sa filière avicole intégrée.',
+      en: 'A new identity and a new website to present the Group and its integrated poultry chain.',
     },
     category: 'corporate',
-    date: '2026-10-01',
-    author: 'FFH Communication',
-    readingTime: 4,
+    date: '2026-12-08',
+    author: 'FFH',
+    readingTime: 3,
     featured: true,
     content: {
       fr: [
-        "FFH franchit une nouvelle étape dans l'affirmation de son modèle : celui d'un écosystème agro-industriel intégré, qui maîtrise chaque maillon de la filière avicole.",
-        "De la nutrition animale avec SOFALIM, à l'accouvage avec SUDINDE, Poussins Essaouira et SONAVIC, à l'élevage avec MAROC DINDE et DAWAJINE SOUALEM, jusqu'à la transformation avec GOLDAVI, le groupe réunit désormais ses entreprises sous une même signature.",
-        "Cette intégration permet une traçabilité complète, une régularité de qualité et une capacité d'investissement au service de toute la filière.",
+        'Fettah Financial Holding adopte une nouvelle identité visuelle et lance son site institutionnel.',
+        'Le site présente le Groupe, sa gouvernance et son écosystème : nutrition animale, accouvage, élevage, abattage et transformation.',
       ],
       en: [
-        'FFH takes a new step in asserting its model: an integrated agro-industrial ecosystem that masters every link of the poultry value chain.',
-        'From animal nutrition with SOFALIM, to hatching with SUDINDE, Poussins Essaouira and SONAVIC, to farming with MAROC DINDE and DAWAJINE SOUALEM, through to processing with GOLDAVI, the group now brings its companies together under one signature.',
-        'This integration delivers full traceability, consistent quality and investment capacity for the entire value chain.',
+        'Fettah Financial Holding adopts a new visual identity and launches its corporate website.',
+        'The website presents the Group, its governance and its ecosystem: animal nutrition, hatching, farming, slaughter and processing.',
       ],
     },
     placeholder: true,
   },
   {
-    slug: { fr: 'nouvelle-ligne-de-granulation', en: 'new-pelleting-line' },
+    slug: { fr: 'goldavi-avancement-chantier', en: 'goldavi-construction-progress' },
     title: {
-      fr: 'SOFALIM met en service une nouvelle ligne de granulation',
-      en: 'SOFALIM commissions a new pelleting line',
+      fr: 'Goldavi : point d’avancement du chantier',
+      en: 'Goldavi: construction progress update',
     },
     excerpt: {
-      fr: 'Une capacité accrue et une meilleure efficacité énergétique pour la nutrition de la filière.',
-      en: 'Increased capacity and improved energy efficiency for the chain’s nutrition.',
+      fr: 'Le complexe d’abattage et de transformation de Had Soualem prend forme. Reportage vidéo à venir.',
+      en: 'The Had Soualem slaughter and processing complex is taking shape. Video report coming soon.',
     },
-    category: 'achievement',
-    date: '2026-09-12',
-    author: 'SOFALIM',
+    category: 'announcement',
+    date: '2026-11-20',
+    author: 'Goldavi',
     readingTime: 3,
+    stage: 'transformation',
+    business: 'goldavi',
+    content: {
+      fr: [
+        'Le complexe Goldavi, à Aïn Sayarni sur la route de Berrechid, fermera la boucle de la filière intégrée du Groupe.',
+        'La phase I prévoit une capacité de 2 000 dindes et 4 000 poulets par heure, avant une phase II en 2027.',
+      ],
+      en: [
+        'The Goldavi complex, in Aïn Sayarni on the Berrechid road, will close the loop of the Group’s integrated chain.',
+        'Phase I is designed for 2,000 turkeys and 4,000 broilers per hour, ahead of a phase II in 2027.',
+      ],
+    },
+    placeholder: true,
+  },
+  {
+    slug: { fr: 'sofahorse-salon-du-cheval', en: 'sofahorse-horse-show' },
+    title: {
+      fr: 'Sofahorse au Salon du Cheval d’El Jadida',
+      en: 'Sofahorse at the El Jadida Horse Show',
+    },
+    excerpt: {
+      fr: 'Sofalim présente sa gamme d’aliments équins Sofahorse sur son stand.',
+      en: 'Sofalim presents its Sofahorse equine feed range on its stand.',
+    },
+    category: 'event',
+    date: '2026-10-15',
+    author: 'Sofalim',
+    readingTime: 2,
     stage: 'nutrition',
     business: 'sofalim',
     content: {
-      fr: [
-        "La nouvelle ligne renforce la capacité de production d'aliments composés et réduit la consommation énergétique par tonne produite.",
-        "Elle s'accompagne d'un renforcement du laboratoire de contrôle qualité.",
-      ],
-      en: [
-        'The new line strengthens compound feed production capacity and reduces energy consumption per tonne.',
-        'It comes with an upgraded quality control laboratory.',
-      ],
+      fr: ['Sur le stand Sofalim, la gamme Sofahorse : Breeding, Energy+, Sport Mix, Tbourida, Sport, Étalon, Jument & Poulain et Entretien.'],
+      en: ['On the Sofalim stand, the Sofahorse range: Breeding, Energy+, Sport Mix, Tbourida, Sport, Stallion, Mare & Foal and Maintenance.'],
     },
     placeholder: true,
   },
   {
-    slug: { fr: 'biosecurite-couvoirs', en: 'hatchery-biosecurity' },
+    slug: { fr: 'visite-aviagen-sudinde', en: 'aviagen-visit-sudinde' },
     title: {
-      fr: 'Biosécurité : les couvoirs du groupe renforcent leurs protocoles',
-      en: 'Biosecurity: group hatcheries strengthen their protocols',
+      fr: 'Partenariat génétique : visite technique d’Aviagen chez Sudinde',
+      en: 'Genetic partnership: Aviagen technical visit at Sudinde',
     },
     excerpt: {
-      fr: 'Zonage, marche en avant et contrôles microbiologiques harmonisés sur tous les sites.',
-      en: 'Zoning, forward flow and microbiological controls harmonised across all sites.',
-    },
-    category: 'announcement',
-    date: '2026-08-30',
-    author: 'FFH Qualité',
-    readingTime: 5,
-    stage: 'hatchery',
-    content: {
-      fr: ['Les trois couvoirs du groupe partagent désormais un référentiel de biosécurité commun.'],
-      en: ['The group’s three hatcheries now share a common biosecurity framework.'],
-    },
-    placeholder: true,
-  },
-  {
-    slug: { fr: 'salon-avicole', en: 'poultry-fair' },
-    title: {
-      fr: 'FFH au salon de la filière avicole',
-      en: 'FFH at the poultry industry fair',
-    },
-    excerpt: {
-      fr: 'Le groupe présente son modèle intégré aux professionnels de la filière.',
-      en: 'The group presents its integrated model to industry professionals.',
-    },
-    category: 'event',
-    date: '2026-07-18',
-    author: 'FFH Communication',
-    readingTime: 2,
-    content: {
-      fr: ['Rencontres, conférences et démonstrations autour de la filière intégrée.'],
-      en: ['Meetings, talks and demonstrations around the integrated value chain.'],
-    },
-    placeholder: true,
-  },
-  {
-    slug: { fr: 'rapport-rse', en: 'csr-report' },
-    title: {
-      fr: 'Publication du premier rapport d’engagement du groupe',
-      en: 'The group publishes its first commitment report',
-    },
-    excerpt: {
-      fr: 'Bien-être animal, énergie, eau, emploi local : les engagements et indicateurs du groupe.',
-      en: 'Animal welfare, energy, water, local employment: the group’s commitments and indicators.',
-    },
-    category: 'publication',
-    date: '2026-06-05',
-    author: 'FFH',
-    readingTime: 6,
-    content: {
-      fr: ['Le rapport présente la démarche de responsabilité du groupe sur l’ensemble de la chaîne.'],
-      en: ['The report sets out the group’s responsibility approach across the entire chain.'],
-    },
-    placeholder: true,
-  },
-  {
-    slug: { fr: 'gamme-elabores', en: 'prepared-range' },
-    title: {
-      fr: 'GOLDAVI élargit sa gamme de produits élaborés',
-      en: 'GOLDAVI expands its prepared foods range',
-    },
-    excerpt: {
-      fr: 'De nouvelles références pour la grande distribution et la restauration.',
-      en: 'New products for retail and food service.',
+      fr: 'En août 2026, les équipes d’Aviagen Turkeys ont rendu visite à Sudinde.',
+      en: 'In August 2026, the Aviagen Turkeys teams visited Sudinde.',
     },
     category: 'achievement',
-    date: '2026-05-21',
-    author: 'GOLDAVI',
-    readingTime: 3,
-    stage: 'food',
-    business: 'goldavi',
+    date: '2026-08-20',
+    author: 'Sudinde',
+    readingTime: 2,
+    stage: 'hatchery',
+    business: 'sudinde',
     content: {
-      fr: ['Marinés, panés et charcuterie de volaille rejoignent la gamme.'],
-      en: ['Marinated, breaded and poultry cold cuts join the range.'],
+      fr: ['Sudinde travaille en partenariat génétique avec Aviagen Turkeys, sur les lignées B.U.T. Premium et Nicholas Select.'],
+      en: ['Sudinde works in genetic partnership with Aviagen Turkeys on the B.U.T. Premium and Nicholas Select lines.'],
     },
     placeholder: true,
   },
