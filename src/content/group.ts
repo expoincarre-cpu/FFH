@@ -137,7 +137,7 @@ export const group: Group = {
     lead: { fr: 'Une chaîne de valeur maîtrisée de bout en bout.', en: 'A value chain controlled from end to end.' },
     steps: [
       { title: { fr: 'Nutrition animale', en: 'Animal nutrition' }, text: { fr: 'Sofalim formule et fabrique les aliments.', en: 'Sofalim formulates and manufactures the feed.' } },
-      { title: { fr: 'Accouvage', en: 'Hatching' }, text: { fr: 'Sudinde, Poussins Essaouira et Sonavic produisent dindonneaux et poussins d’un jour.', en: 'Sudinde, Poussins Essaouira and Sonavic produce day-old turkey poults and chicks.' } },
+      { title: { fr: 'Accouvage', en: 'Hatching' }, text: { fr: 'Sudinde et Poussins Essaouira produisent dindonneaux et poussins d’un jour.', en: 'Sudinde and Poussins Essaouira produce day-old turkey poults and chicks.' } },
       { title: { fr: 'Élevage', en: 'Farming' }, text: { fr: 'Maroc Dinde (dinde) et Dawajine Soualem (poulet de chair) élèvent les volailles.', en: 'Maroc Dinde (turkey) and Dawajine Soualem (broiler) raise the birds.' } },
       { title: { fr: 'Abattage & transformation', en: 'Slaughter & processing' }, text: { fr: 'Goldavi — complexe en construction.', en: 'Goldavi — complex under construction.' } },
       { title: { fr: 'Produits agroalimentaires', en: 'Food products' }, text: { fr: 'Gamme frais, marinés, élaborés, charcuterie.', en: 'Fresh, marinated, prepared and cold-cut ranges.' } },
@@ -219,7 +219,7 @@ export const group: Group = {
   ],
   figures: [
     { id: 'years', value: 25, unit: { fr: 'ans', en: 'years' }, label: { fr: "d'expérience, depuis 2001", en: 'of experience, since 2001' } },
-    { id: 'companies', value: 7, unit: { fr: 'filiales', en: 'subsidiaries' }, label: { fr: 'une filière intégrée', en: 'one integrated chain' } },
+    { id: 'companies', value: 6, unit: { fr: 'filiales', en: 'subsidiaries' }, label: { fr: 'une filière intégrée', en: 'one integrated chain' } },
     { id: 'people', value: 1200, suffix: '+', unit: { fr: 'collaborateurs', en: 'employees' }, label: { fr: 'dans le Groupe', en: 'across the Group' } },
     { id: 'feed', value: 40000, unit: { fr: 't / mois', en: 't / month' }, label: { fr: "d'aliments — capacité 90 t/h", en: 'of feed — 90 t/h capacity' } },
     { id: 'poults', value: 8.9, decimals: 1, suffix: ' M', unit: { fr: 'dindonneaux / an', en: 'turkey poults / year' }, label: { fr: 'Sudinde', en: 'Sudinde' } },

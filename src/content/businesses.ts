@@ -83,8 +83,8 @@ export const verticals: Vertical[] = [
       en: 'Day-old turkey poults and chicks for the Group’s farms and farmers across the Kingdom.',
     },
     intro: {
-      fr: "Le pôle accouvage produit les dindonneaux et poussins d'un jour qui alimentent les élevages du Groupe et les éleveurs du Royaume. Sudinde conduit les reproducteurs dinde et le couvoir : élevage des troupeaux parentaux importés, production d'œufs à couver et éclosion de dindonneaux d'un jour. Poussins Essaouira et Sonavic exploitent des couvoirs de poussins de chair d'un jour.",
-      en: 'The hatching division produces the day-old turkey poults and chicks that supply the Group’s farms and farmers across the Kingdom. Sudinde runs turkey breeders and the hatchery: imported parent flocks, hatching-egg production and hatching of day-old poults. Poussins Essaouira and Sonavic operate day-old broiler chick hatcheries.',
+      fr: "Le pôle accouvage produit les dindonneaux et poussins d'un jour qui alimentent les élevages du Groupe et les éleveurs du Royaume. Sudinde conduit les reproducteurs dinde et le couvoir : élevage des troupeaux parentaux importés, production d'œufs à couver et éclosion de dindonneaux d'un jour. Poussins Essaouira exploite des couvoirs de poussins de chair d'un jour.",
+      en: 'The hatching division produces the day-old turkey poults and chicks that supply the Group’s farms and farmers across the Kingdom. Sudinde runs turkey breeders and the hatchery: imported parent flocks, hatching-egg production and hatching of day-old poults. Poussins Essaouira operates day-old broiler chick hatcheries.',
     },
     output: { fr: 'Poussins & dindonneaux d’un jour', en: 'Day-old chicks & poults' },
     image: { src: '/media/activities/hatchery.webp', alt: { fr: 'Couvoir', en: 'Hatchery' }, width: 1600, height: 1000 },
@@ -95,7 +95,7 @@ export const verticals: Vertical[] = [
         { label: { fr: 'Chiffre d’affaires', en: 'Revenue' }, value: { fr: '220 MMAD', en: 'MAD 220 million' } },
         { label: { fr: 'Volumes annuels', en: 'Annual volumes' }, value: { fr: '8,9 M dindonneaux · 35 M poussins', en: '8.9 M turkey poults · 35 M chicks' } },
         { label: { fr: 'Collaborateurs', en: 'Employees' }, value: { fr: 'Sudinde : 187 · Poussins Essaouira : 173', en: 'Sudinde: 187 · Poussins Essaouira: 173' } },
-        { label: { fr: 'Couverture', en: 'Coverage' }, value: { fr: 'Nationale : élevages du Groupe, éleveurs agrégés et indépendants ; côte atlantique et nord-est pour Poussins Essaouira et Sonavic', en: 'National: Group farms, contracted and independent farmers; Atlantic coast and north-east for Poussins Essaouira and Sonavic' } },
+        { label: { fr: 'Couverture', en: 'Coverage' }, value: { fr: 'Nationale : élevages du Groupe, éleveurs agrégés et indépendants ; côte atlantique et nord-est pour Poussins Essaouira', en: 'National: Group farms, contracted and independent farmers; Atlantic coast and north-east for Poussins Essaouira' } },
       ],
       expertise: {
         fr: ['Partenariat génétique avec Aviagen Turkeys (lignées B.U.T. Premium et Nicholas Select)', 'Conduite de troupeaux reproducteurs importés (élevage puis ponte) et insémination artificielle', 'Incubation et éclosion à cadence industrielle', 'Suivi sanitaire : sérologie régulière des lots (MS, MG, MM, ORT) par un cabinet vétérinaire', 'Poussins de chair : souches de référence internationale avec Ross et Cobb'],
@@ -277,7 +277,7 @@ export const businesses: Business[] = [
       { title: { fr: 'Traçabilité', en: 'Traceability' }, body: { fr: 'Du port à l’usine, jusqu’à l’élevage.', en: 'From port to mill, all the way to the farm.' } },
       { title: { fr: 'Écoute client', en: 'Customer care' }, body: { fr: 'Procédure de traitement des réclamations.', en: 'Complaint-handling procedure.' } },
     ],
-    suppliesTo: ['sudinde', 'poussins-essaouira', 'sonavic', 'maroc-dinde', 'dawajine-soualem'],
+    suppliesTo: ['sudinde', 'poussins-essaouira', 'maroc-dinde', 'dawajine-soualem'],
     contact: { email: 'contact@sofalim.ma', phone: '+212 522 96 37 43' },
     founded: 2014,
   },
@@ -385,36 +385,6 @@ export const businesses: Business[] = [
     founded: 2019,
   },
   {
-    slug: 'sonavic',
-    name: 'SONAVIC',
-    vertical: 'hatchery',
-    stage: 'hatchery',
-    category: { fr: 'Couvoirs — poulet de chair', en: 'Hatcheries — broiler' },
-    statement: { fr: 'Des poussins de chair d’un jour pour le nord-est du Royaume.', en: 'Day-old broiler chicks for the north-east of the Kingdom.' },
-    description: {
-      fr: 'Couvoirs de poussins de chair d’un jour.',
-      en: 'Day-old broiler chick hatcheries.',
-    },
-    about: {
-      fr: ['Sonavic exploite des couvoirs de poussins de chair d’un jour, positionnés sur la côte atlantique et le nord-est du Royaume. Informations complémentaires à venir.'],
-      en: ['Sonavic operates day-old broiler chick hatcheries serving the Atlantic coast and the north-east of the Kingdom. Further information to come.'],
-    },
-    figures: [],
-    expertise: [
-      { title: { fr: 'Accouvage', en: 'Hatching' }, body: { fr: 'Incubation et éclosion de poussins de chair d’un jour.', en: 'Incubation and hatching of day-old broiler chicks.' } },
-    ],
-    capacity: [],
-    products: [{ id: 'chicks', name: { fr: 'Poussins de chair d’un jour', en: 'Day-old broiler chicks' }, description: { fr: 'Pour les élevages du Groupe et les éleveurs partenaires.', en: 'For Group and partner farms.' } }],
-    sites: [],
-    certifications: [],
-    commitments: [
-      { title: { fr: 'Biosécurité', en: 'Biosecurity' }, body: { fr: 'Biosécurité stricte des couvoirs.', en: 'Strict hatchery biosecurity.' } },
-    ],
-    suppliesTo: ['dawajine-soualem'],
-    contact: { email: 'contact@ffh.ma', phone: phoneGroup },
-    placeholder: true,
-  },
-  {
     slug: 'maroc-dinde',
     name: 'MAROC DINDE',
     logo: logo('maroc-dinde', 'MAROC DINDE'),
@@ -519,6 +489,7 @@ export const businesses: Business[] = [
   {
     slug: 'goldavi',
     name: 'GOLDAVI',
+    logo: logo('goldavi', 'GOLDAVI'),
     vertical: 'processing',
     stage: 'transformation',
     category: { fr: 'Abattage & transformation', en: 'Slaughter & processing' },
