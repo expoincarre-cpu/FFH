@@ -157,8 +157,8 @@ export const group: Group = {
   ],
   // Draft prepared for validation by the Chairman's office.
   chairman: {
-    name: 'Abdelmoula Fettah',
-    title: { fr: 'Président-Directeur Général', en: 'Chairman & Chief Executive Officer' },
+    name: 'Abdelmoula FETTAH',
+    title: { fr: 'Président Directeur Général', en: 'Chairman & CEO' },
     placeholder: true,
     message: {
       fr: [
@@ -238,8 +238,8 @@ export const group: Group = {
   ],
   headquarters: {
     address: {
-      fr: 'Direction Générale — Bd Bourgogne, Casablanca, Maroc',
-      en: 'General Management — Bd Bourgogne, Casablanca, Morocco',
+      fr: 'Vision Center, Immeuble C, Bureau 37 — Quartier Sidi Maarouf, Casablanca, Maroc',
+      en: 'Vision Center, Building C, Office 37 — Sidi Maarouf, Casablanca, Morocco',
     },
     city: 'Casablanca',
     // Phone to be provided by the group (empty = hidden).

@@ -220,7 +220,7 @@ export type Person = {
   name: string
   position: Localized
   department: Localized
-  biography: Localized
+  biography?: Localized
   portrait?: Media
   body: 'board' | 'executive' | 'management'
   order: number

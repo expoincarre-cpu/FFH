@@ -7,7 +7,7 @@ type PersonView = {
   name: string
   position: string
   department: string
-  biography: string
+  biography?: string
   portrait?: string
   initials: string
 }
@@ -51,7 +51,7 @@ export function PeopleList({ people, labels }: { people: PersonView[]; labels: {
                 </div>
                 <div className="person__bio">
                   <p className="label">{p.department}</p>
-                  <p>{p.biography}</p>
+                  {p.biography && <p>{p.biography}</p>}
                 </div>
               </div>
             </div>

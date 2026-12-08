@@ -34,7 +34,7 @@ export async function GovernancePage({ locale }: { locale: Locale }) {
               name: p.name,
               position: p.position[locale],
               department: p.department[locale],
-              biography: p.biography[locale],
+              biography: p.biography?.[locale],
               portrait: p.portrait?.src,
               initials: initials(p.name, p.position[locale]),
             }))}
