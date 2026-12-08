@@ -214,7 +214,8 @@ export const verticals: Vertical[] = [
 ]
 
 const logo = (slug: string, name: string): Business['logo'] => ({
-  src: `/brand/companies/${slug}.webp`,
+  src: `/brand/companies/${slug}.svg`,
+  onDark: `/brand/companies/${slug}-white.svg`,
   alt: { fr: `Logo ${name}`, en: `${name} logo` },
 })
 

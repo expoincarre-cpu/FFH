@@ -176,7 +176,8 @@ export type Business = {
   description: Localized
   about: Localized<string[]>
   hero?: Media
-  logo?: Media
+  /** Original-colour logo, plus an all-white version for dark and photographic grounds. */
+  logo?: Media & { onDark?: string }
   figures: Figure[]
   expertise: { title: Localized; body: Localized }[]
   capacity: Capacity[]

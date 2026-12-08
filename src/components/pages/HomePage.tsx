@@ -126,7 +126,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                     {companies.map((b) => (
                       <li key={b.slug}>
                         <Link href={href(locale, 'business', { slug: b.slug })} aria-label={b.name}>
-                          <CompanyLogo business={b} locale={locale} size="s" />
+                          <CompanyLogo business={b} locale={locale} size="m" />
                         </Link>
                       </li>
                     ))}
