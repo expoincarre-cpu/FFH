@@ -38,7 +38,7 @@ for (const variant of variants) {
     await ctx.addInitScript((t) => localStorage.setItem('ffh-theme', t), theme)
     const page = await ctx.newPage()
     page.on('pageerror', (e) => console.error('pageerror:', e.message))
-    await page.goto(`${base}/fr?capture&tier=high`, { waitUntil: 'networkidle' })
+    await page.goto(`${base}/fr/experience?capture&tier=high`, { waitUntil: 'networkidle' })
     await page.waitForFunction(() => !!window.__journey?.render, null, { timeout: 180000 })
     const t0 = Date.now()
     for (let i = from; i <= to; i++) {

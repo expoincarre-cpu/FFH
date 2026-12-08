@@ -51,7 +51,7 @@ for (const [width, height] of sizes) {
     })
     // ?capture switches the scene to a manual frame loop: __journey.render(progress, time) draws one frame.
     const q = ['capture', tier && `tier=${tier}`, extra].filter(Boolean).join('&')
-    await page.goto(`${base}/fr?${q}`, { waitUntil: 'networkidle' })
+    await page.goto(`${base}/fr/experience?${q}`, { waitUntil: 'networkidle' })
     await page.waitForFunction(() => document.querySelector('.journey')?.dataset.tier !== 'pending')
     if (hidePanels)
       await page.addStyleTag({
