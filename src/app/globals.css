@@ -4667,6 +4667,101 @@ body {
   border-color: var(--gold);
 }
 
+/* Plain (non-photographic) homepage sections */
+.hs--plain {
+  --bg: var(--green-deep);
+}
+.hs--plain::before {
+  display: none;
+}
+.hs--figures {
+  --bg: #0b2419;
+}
+
+/* Activity sections: one photograph (or a split pair) per link of the chain */
+.hs--stage {
+  min-height: 88vh;
+  min-height: 88svh;
+  display: flex;
+  align-items: center;
+}
+.hs--stage::before {
+  background:
+    linear-gradient(90deg, rgba(10, 20, 16, 0.84) 0%, rgba(10, 20, 16, 0.6) 55%, rgba(10, 20, 16, 0.5) 100%),
+    linear-gradient(180deg, rgba(10, 20, 16, 0.2), rgba(10, 20, 16, 0.5));
+}
+.hs--stage > .container {
+  width: 100%;
+}
+.hs__bg--split {
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hs__bg--split img {
+  min-width: 0;
+}
+.hs-stage {
+  align-items: end;
+}
+.hs-stage__head {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+.hs-stage__head .lead {
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.9);
+}
+.hs-stage__body {
+  max-width: 560px;
+}
+.hs-stage__metric {
+  display: grid;
+  gap: 6px;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+.hs-stage__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  color: #fff;
+}
+.hs-stage__unit {
+  color: var(--gold);
+  font-size: var(--fs-small, 0.875rem);
+}
+.hs-stage__unit span {
+  color: rgba(255, 255, 255, 0.78);
+}
+.hs-stage__companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hs-stage__companies a {
+  display: block;
+  transition: transform 0.3s ease;
+}
+.hs-stage__companies a:hover {
+  transform: translateY(-2px);
+}
+.hs-stage__body .btn {
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .hs--stage {
+    min-height: 0;
+  }
+  .hs__bg--split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
 /* Integrated model: the chain as a flow (no numbering) */
 .hs-chain {
   display: grid;

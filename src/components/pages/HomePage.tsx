@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { href } from '@/i18n/routes'
-import { getArticles, getChainBusinesses, getGroup, getVerticals } from '@/lib/cms'
+import { getArticles, getChainBusinesses, getGroup, getStages, getVerticals } from '@/lib/cms'
 import { Counter } from '@/components/ui/Counter'
 import { Lines } from '@/components/ui/Lines'
 import { ArticleCard } from '@/components/ui/ArticleCard'
@@ -18,6 +18,17 @@ function Backdrop({ src, position = 'center' }: { src: string; position?: string
   )
 }
 
+/** Homepage photography per activity (farming shows turkeys and broilers side by side). */
+const activityPhotos: Record<string, { src: string; position?: string }[]> = {
+  'animal-nutrition': [{ src: '/media/home/site.webp', position: 'center 45%' }],
+  hatchery: [{ src: '/media/home/chicks.webp', position: 'center 60%' }],
+  farming: [
+    { src: '/media/home/turkeys.webp', position: 'center 40%' },
+    { src: '/media/home/broilers.webp', position: 'center 50%' },
+  ],
+  processing: [{ src: '/media/home/processing.webp', position: 'center' }],
+}
+
 /**
  * Simple homepage: one section per topic, each over a full-bleed image.
  * Content source: client spreadsheet "Contenu site web FFH" — HOME PAGE sheet.
@@ -26,7 +37,13 @@ function Backdrop({ src, position = 'center' }: { src: string; position?: string
 export async function HomePage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale)
   const h = dict.home
-  const [group, verticals, businesses, articles] = await Promise.all([getGroup(), getVerticals(), getChainBusinesses(), getArticles()])
+  const [group, stages, verticals, businesses, articles] = await Promise.all([
+    getGroup(),
+    getStages(),
+    getVerticals(),
+    getChainBusinesses(),
+    getArticles(),
+  ])
 
   return (
     <div className="home-simple">
@@ -49,8 +66,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* LE GROUPE */}
-      <section className="hs" aria-labelledby="group-title">
-        <Backdrop src="/media/home/aerial.webp" />
+      <section className="hs hs--plain" aria-labelledby="group-title">
         <div className="container hs__inner hs__inner--split">
           <div>
             <p className="label">{dict.nav.group}</p>
@@ -62,7 +78,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             {group.about[locale].map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <p className="hs__ambition">{group.ambition[locale]}</p>
+            <p className="hs__ambition">{group.model.lead[locale]}</p>
             <Link href={href(locale, 'group')} className="link-arrow">
               {dict.common.discover} →
             </Link>
@@ -70,70 +86,63 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* NOTRE MODÈLE INTÉGRÉ */}
-      <section className="hs" aria-labelledby="model-title">
-        <Backdrop src="/media/activities/farming.webp" />
-        <div className="container hs__inner">
-          <p className="label">{h.modelEyebrow}</p>
-          <h2 className="display display--l" id="model-title">
-            {h.modelTitle2}
-          </h2>
-          <p className="lead">{group.model.lead[locale]}</p>
-          <ol className="hs-chain">
-            {group.model.steps.map((step) => (
-              <li key={step.title.fr}>
-                <strong>{step.title[locale]}</strong>
-                <span>{step.text[locale]}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="hs-benefits">
-            <p className="label">{h.benefitsTitle}</p>
-            <ul>
-              {group.model.benefits[locale].map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* NOS ACTIVITÉS */}
-      <section className="hs" aria-labelledby="activities-title">
-        <Backdrop src="/media/home/dusk.webp" />
-        <div className="container hs__inner">
-          <p className="label">{dict.nav.ecosystem}</p>
-          <h2 className="display display--l" id="activities-title">
-            {h.activitiesTitle}
-          </h2>
-          <p className="lead">{h.activitiesLead}</p>
-          <ul className="hs-activities">
-            {verticals.map((v) => (
-              <li key={v.id}>
-                <Link href={href(locale, 'business', { slug: v.slug[locale] })} className="hs-activity">
-                  <span className="hs-activity__media" aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {v.image && <img src={v.image.src} alt="" loading="lazy" />}
-                  </span>
-                  <span className="hs-activity__title">{v.name[locale]}</span>
-                  <span className="hs-activity__desc">{v.description[locale]}</span>
-                  <span className="hs-activity__logos">
-                    {businesses
-                      .filter((b) => b.vertical === v.id)
-                      .map((b) => (
-                        <CompanyLogo key={b.slug} business={b} locale={locale} size="s" />
-                      ))}
-                  </span>
+      {/* LA FILIÈRE — one photographic section per activity */}
+      {verticals.map((v) => {
+        const stage = stages.find((s) => s.id === v.stages[0])
+        const companies = businesses.filter((b) => b.vertical === v.id)
+        const photos = activityPhotos[v.id] ?? (v.image ? [{ src: v.image.src }] : [])
+        return (
+          <section className="hs hs--stage" key={v.id} aria-labelledby={`stage-${v.id}`}>
+            {photos.length > 1 ? (
+              <div className="hs__bg hs__bg--split" aria-hidden="true">
+                {photos.map((ph) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={ph.src} src={ph.src} alt="" style={{ objectPosition: ph.position ?? 'center' }} />
+                ))}
+              </div>
+            ) : (
+              photos[0] && <Backdrop src={photos[0].src} position={photos[0].position} />
+            )}
+            <div className="container hs__inner hs__inner--split hs-stage">
+              <div className="hs-stage__head">
+                {stage && <p className="label">{stage.verb[locale]}</p>}
+                <h2 className="display display--l" id={`stage-${v.id}`}>
+                  {v.name[locale]}
+                </h2>
+                <p className="lead">{v.description[locale]}</p>
+              </div>
+              <div className="hs__text hs-stage__body">
+                {stage && !stage.description[locale].includes(v.description[locale]) && <p>{stage.description[locale]}</p>}
+                {stage && (
+                  <p className="hs-stage__metric">
+                    <Counter figure={stage.metric} locale={locale} className="hs-stage__value" />
+                    <span className="hs-stage__unit">
+                      {stage.metric.unit[locale]} <span>{stage.metric.label[locale]}</span>
+                    </span>
+                  </p>
+                )}
+                {companies.length > 0 && (
+                  <ul className="hs-stage__companies">
+                    {companies.map((b) => (
+                      <li key={b.slug}>
+                        <Link href={href(locale, 'business', { slug: b.slug })} aria-label={b.name}>
+                          <CompanyLogo business={b} locale={locale} size="s" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link href={href(locale, 'business', { slug: v.slug[locale] })} className="btn btn--outline-light">
+                  {dict.ecosystem.explore} <span aria-hidden="true">→</span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+              </div>
+            </div>
+          </section>
+        )
+      })}
 
       {/* NOS ENGAGEMENTS */}
-      <section className="hs" aria-labelledby="commitments-title">
-        <Backdrop src="/media/activities/hatchery.webp" />
+      <section className="hs hs--plain" aria-labelledby="commitments-title">
         <div className="container hs__inner">
           <h2 className="display display--l" id="commitments-title">
             {h.commitmentsTitle}
@@ -150,8 +159,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* NOS CHIFFRES CLÉS */}
-      <section className="hs" aria-labelledby="figures-title">
-        <Backdrop src="/media/activities/processing.webp" />
+      <section className="hs hs--plain hs--figures" aria-labelledby="figures-title">
         <div className="container hs__inner">
           <h2 className="display display--l" id="figures-title">
             {h.figuresTitle2}
